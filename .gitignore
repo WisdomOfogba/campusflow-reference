@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design-reference screenshots: copyrighted, study only, never committed
+# (references.md and the .gitkeep placeholders stay tracked)
+/public/inspirations/**/*.png
+/public/inspirations/**/*.jpg
+/public/inspirations/**/*.jpeg
+/public/inspirations/**/*.webp
+/public/inspirations/**/*.avif
+/public/inspirations/**/*.gif
+/public/inspirations/**/*.mp4
+/public/inspirations/**/*.webm

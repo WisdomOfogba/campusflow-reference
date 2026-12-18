@@ -15,7 +15,15 @@ Prompt 00 (infrastructure) has already been applied to both repositories (see `d
 
 ## Reference build log
 
-| Prompt | Status in this repository | Commit |
-| --- | --- | --- |
-| 00 Infrastructure | Applied 2026-12-18 | initial commit |
-| 01–07 | Not started | — |
+| Prompt | Result in this repository (2026-12-18) | Key outputs | Verification |
+| --- | --- | --- | --- |
+| 00 Infrastructure | Applied | Stack, skills, docs, assets | check + build |
+| 01 Design research | Done | `docs/DESIGN_RESEARCH.md`; 6 private references organised outside the repo | 14 sections; no `src/` changes |
+| 02 Design system | Done | Final tokens in `src/app/globals.css`; `docs/DESIGN_GUIDELINES.md` (final) | 84/84 contrast pairs pass; check + build |
+| 03 Project setup | Done | 5 static routes + not-found, types, mock data, date/task/course utilities, navigation config | All routes static (○); check + build |
+| 04 UI implementation | Done | Shell (sidebar/rail, bottom bar, FAB), Today, Tasks, Schedule (week grid / day agenda), Courses, Settings, task detail panel/sheet, empty and loading states | Screenshots at 375/1440 px (+768/1280 behaviour by breakpoint), light/dark; 0 console errors |
+| 05 Functionality | Done | `src/lib/task-store.ts` (localStorage, validation, storage errors), form, subtasks, filters/sort, delete confirmations | 28/28 behaviour checks (`scripts/verification/behaviour.cjs`) |
+| 06 Debugging | Done (real defect) | `docs/DEBUGGING_DEMO.md`; one-line fix in `tasks-view.tsx` | Reproduction exits 0 after the fix |
+| 07 Quality review | Done | `docs/QUALITY_REVIEW.md`; 3 blocking + 5 should-fix items fixed | axe 0 violations (28 scans); keyboard 18/18; behaviour 28/28 |
+
+Note: Prompts 04 and 05 were implemented in close succession. The 04 criteria were checked against the screenshots and the 05 criteria against the behaviour suite. Nothing in this table is committed yet; the owner commits after review.
