@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * CampusFlow — PROVISIONAL theme tokens.
+ *
+ * These values come from the infrastructure research (see docs/DESIGN_GUIDELINES.md)
+ * and the logo palette. They are intentionally minimal. Prompt 02 (design system)
+ * finalises the full token set; do not scatter raw hex values through components —
+ * extend these tokens instead.
+ */
+:root {
+  --cf-ink: #172340; /* brand ink (logo tile, primary text) */
+  --cf-highlight: #f7c548; /* highlighter accent (logo check) — decorative, not for text */
+  --cf-background: #f6f7fb;
+  --cf-surface: #ffffff;
+  --cf-surface-muted: #eef1f7;
+  --cf-border: #d5dae6;
+  --cf-foreground: #172340;
+  --cf-muted-foreground: #5b6478;
+  --cf-focus: #2f5bea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cf-background: #0e1526;
+    --cf-surface: #151e33;
+    --cf-surface-muted: #1c2740;
+    --cf-border: #2a3754;
+    --cf-foreground: #eef1f7;
+    --cf-muted-foreground: #a3adc2;
+    --cf-focus: #8aa6ff;
+  }
+}
+
+@theme inline {
+  --color-ink: var(--cf-ink);
+  --color-highlight: var(--cf-highlight);
+  --color-background: var(--cf-background);
+  --color-surface: var(--cf-surface);
+  --color-surface-muted: var(--cf-surface-muted);
+  --color-border: var(--cf-border);
+  --color-foreground: var(--cf-foreground);
+  --color-muted-foreground: var(--cf-muted-foreground);
+  --color-focus: var(--cf-focus);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: var(--cf-background);
+  color: var(--cf-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

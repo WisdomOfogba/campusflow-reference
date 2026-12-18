@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180" role="img" aria-labelledby="es-t"><title id="es-t">Stacked task cards with a check mark</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="62" y="34" width="128" height="92" rx="14" fill="#EEF1F7" transform="rotate(-8 126 80)"/>
+<rect x="56" y="44" width="128" height="92" rx="14" fill="#F6F7FB" stroke="#D5DAE6" stroke-width="2" transform="rotate(4 120 90)"/>
+<rect x="52" y="52" width="136" height="96" rx="16" fill="#FFFFFF" stroke="#172340" stroke-width="2.5"/>
+<rect x="70" y="72" width="22" height="22" rx="6" stroke="#172340" stroke-width="2.5"/>
+<path d="M75 83l4 4 9-8" stroke="#F7C548" stroke-width="4"/>
+<path d="M104 78h62" stroke="#172340" stroke-width="3"/>
+<path d="M104 89h40" stroke="#9AA3B8" stroke-width="3"/>
+<rect x="70" y="108" width="22" height="22" rx="6" stroke="#9AA3B8" stroke-width="2.5"/>
+<path d="M104 114h50" stroke="#9AA3B8" stroke-width="3"/>
+<path d="M104 125h30" stroke="#C9CEDA" stroke-width="3"/>
+<path d="M186 40c10-6 20-4 26 4" stroke="#F7C548" stroke-width="3"/>
+<path d="M200 28l2 8M214 30l-4 7" stroke="#F7C548" stroke-width="3"/>
+</g></svg>
