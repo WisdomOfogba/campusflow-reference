@@ -39,3 +39,4 @@ src/
 ## Git
 - Small, focused commits with conventional prefixes: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `style:`.
 - Never commit `.env*`, `node_modules/`, `.next/`.
+- Commit as the repository owner's human Git identity. No AI author, co-author or session-URL trailers, and no AI attribution in PR descriptions.

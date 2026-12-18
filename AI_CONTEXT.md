@@ -42,6 +42,7 @@ Next.js 16 differs from older versions. Read `AGENTS.md` and the docs in `node_m
 - No shadcn/ui components or CLI. No icon sets other than Heroicons. No emoji as icons.
 - No new dependency without a reason recorded in `docs/TECH_STACK.md` (exact version pinned).
 - No secrets in code or commits. `.env*` files are git-ignored.
+- Commits and PRs use the repository owner's human Git identity only. Never add AI attribution: no AI author or co-author, no `Co-Authored-By` AI trailers, no "Generated with Claude Code", and no session URLs. `.claude/settings.json` sets `attribution` to empty for Claude Code.
 - Inspiration material (`public/inspirations/`) is study-only and must never be used in the UI.
 - Don't add assets without a verified licence and an entry in `docs/ASSET_MANIFEST.md`. Never fabricate assets or sources.
 - Don't implement features ahead of the prompt that introduces them.
