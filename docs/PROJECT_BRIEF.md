@@ -40,13 +40,13 @@ See `docs/SHARED_RESOURCES.md` for what is shared.
 
 ## Workshop format
 
-Two hours: **60 minutes of teaching** (vibe coding, AI coding tools, prompt and context engineering, project instructions and skills, the AI-assisted workflow, reviewing generated code, debugging and AI failures, testing and verification), then a **60-minute student-led Customisation Challenge**. In the challenge, each student chooses their own visual direction, personalises a CampusFlow screen, adds one feature of their choice, and reviews, debugs and verifies it. See `docs/PRACTICAL.md`.
+Two hours: **60 minutes of teaching** (vibe coding, AI coding tools, prompt and context engineering, project instructions and skills, the AI-assisted workflow, reviewing generated code, debugging and AI failures, testing and verification), then **60 minutes of hands-on building**. Each student forks or clones the starter pack and builds their own CampusFlow with the step-by-step prompts in `prompts/BUILD_PROMPTS.md`, editing them to make the design their own. They finish after the session, deploy the app, and submit the live link. See `docs/PRACTICAL.md`.
 
-The requirements above describe the full product, which the instructor reference implements. **In the challenge, students build a personalised slice of it**, not the whole product, and not a copy of the reference.
+The requirements above describe the full product, which the instructor reference implements. **Students build their own version of as much of it as they reach**, not a copy of the reference.
 
 ## Success criteria for the workshop
 
-- Students can explain what makes a coding prompt structured: objective, context, constraints, approval gates, acceptance criteria and verification.
-- Students give the AI context through `AI_CONTEXT.md`, skills and their own `docs/MY_DESIGN.md`, rather than repeating ad-hoc instructions.
-- Each student ends with their own approved design direction, one personalised screen, one chosen feature (working or honestly reported), and a verification record (`docs/MY_CHALLENGE.md`), all within the engineering constraints.
-- Students' work passes `npm run check` and `npm run build`, and they can show the browser checks they actually performed.
+- Students can explain what makes a coding prompt structured: context, goal, requirements, constraints, expected output, and asking for a plan before code.
+- Students work in small, reviewable steps and give the AI context through `AI_CONTEXT.md`, skills and their own edited prompts.
+- Each student submits a deployed CampusFlow that loads without errors on phone and desktop, shows their own design direction and at least one feature they added, and passes `npm run check` and `npm run build`.
+- Students can describe one bug they found and fixed using STOP → INSPECT → UNDERSTAND → FIX → VERIFY.

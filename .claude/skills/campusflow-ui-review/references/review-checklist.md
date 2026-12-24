@@ -1,7 +1,7 @@
 # CampusFlow UI review checklist
 
 ## Design system
-Review against the **active direction**: the student's approved `docs/MY_DESIGN.md` if present (Customisation Challenge), otherwise `docs/DESIGN_GUIDELINES.md`. Don't flag a deliberate, approved personal style as a defect just because it differs from the reference app.
+Review against the **active direction**: the student's own stated design choices if they have made them, otherwise `docs/DESIGN_GUIDELINES.md`. Don't flag a deliberate personal style as a defect just because it differs from the reference app.
 - [ ] Only tokens (`bg-surface`, `text-foreground`, `border-border`, …), no raw hex or neutral classes.
 - [ ] Any accent below 4.5:1 (for example the default highlight yellow) is never used for text or as the sole state indicator.
 - [ ] Typography follows the active direction (default: `font-display` only for titles, greetings and large numerals; everything else `font-sans`).

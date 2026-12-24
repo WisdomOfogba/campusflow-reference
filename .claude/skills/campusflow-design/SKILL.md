@@ -1,6 +1,6 @@
 ---
 name: campusflow-design
-description: CampusFlow's project design rules — tokens, typography, icon usage, approved Aceternity components and layout conventions, including how a student's own approved design brief (docs/MY_DESIGN.md) replaces the default direction in the Customisation Challenge. Use whenever creating, styling or restyling any CampusFlow screen or component (dashboard, task cards, calendar, navigation, modals, empty states), choosing colours/fonts/icons/spacing, or adding an Aceternity component. Not for generic aesthetic exploration of other projects (use frontend-design) or interaction-feel details alone (use emil-design-eng).
+description: CampusFlow's project design rules — tokens, typography, icon usage, approved Aceternity components and layout conventions, including how a student's own design choices (stated in their prompts) replace the default direction. Use whenever creating, styling or restyling any CampusFlow screen or component (dashboard, task cards, calendar, navigation, modals, empty states), choosing colours/fonts/icons/spacing, or adding an Aceternity component. Not for generic aesthetic exploration of other projects (use frontend-design) or interaction-feel details alone (use emil-design-eng).
 license: MIT (project-specific skill, CampusFlow workshop)
 metadata:
   project: CampusFlow
@@ -15,13 +15,13 @@ decision should make a student's next action obvious and reduce anxiety about de
 
 ## Which design direction applies
 
-- **If `docs/MY_DESIGN.md` exists and carries the student's approval line** (Customisation Challenge, `prompts/practical/`), that brief defines the palette, typography, layout, spacing, radii and component style. Implement *their* direction. Don't steer it back to ink and highlighter, and don't aim to match the reference app.
-- **Otherwise** use the default "ink and highlighter" direction in `docs/DESIGN_GUIDELINES.md` (engineering sequence, Prompts 01–07).
+- **If the student's prompt (or a design notes file they point you to) states colours, fonts, layout, spacing, radii or component style**, implement *their* choices. Don't steer them back to ink and highlighter, and don't aim to match the reference app.
+- **Otherwise** use the default "ink and highlighter" direction in `docs/DESIGN_GUIDELINES.md` (the values written into `prompts/BUILD_PROMPTS.md`).
 - **In both cases**, the rules marked *always* below still apply.
 
 ## Before you design anything
 
-1. Read `docs/MY_DESIGN.md` if it exists, then `docs/DESIGN_GUIDELINES.md` (direction, research findings, principles).
+1. Read the student's stated design choices (in the prompt), then `docs/DESIGN_GUIDELINES.md` (direction, research findings, principles).
 2. Read the current tokens in `src/app/globals.css` (`:root` + `@theme inline`).
 3. Read `docs/UI_RESOURCES.md` for the approved component list and adaptation rules.
 4. Skim `public/inspirations/references.md` for the reference that matches the surface you
@@ -32,7 +32,7 @@ this skill so they agree again.
 
 ## Rules
 
-*Always* = applies to every direction, including a student's own brief. *Default* = the ink-and-highlighter direction; an approved `docs/MY_DESIGN.md` may replace it.
+*Always* = applies to every direction, including a student's own brief. *Default* = the ink-and-highlighter direction; the student's own stated choices may replace it.
 
 - **Always: tokens, not raw values.** Use `bg-surface`, `text-muted-foreground`, `border-border`,
   `text-ink`, `bg-highlight`, etc. Never hard-code hex values in components. If a token is
