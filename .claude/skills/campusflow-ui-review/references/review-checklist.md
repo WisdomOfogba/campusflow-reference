@@ -1,9 +1,10 @@
 # CampusFlow UI review checklist
 
 ## Design system
-- [ ] Only tokens (`bg-surface`, `text-foreground`, `border-border`, …) — no raw hex/neutral classes.
-- [ ] Highlight yellow never used for text or as the sole state indicator.
-- [ ] `font-display` only for titles, greetings, large numerals; everything else `font-sans`.
+Review against the **active direction**: the student's approved `docs/MY_DESIGN.md` if present (Customisation Challenge), otherwise `docs/DESIGN_GUIDELINES.md`. Don't flag a deliberate, approved personal style as a defect just because it differs from the reference app.
+- [ ] Only tokens (`bg-surface`, `text-foreground`, `border-border`, …), no raw hex or neutral classes.
+- [ ] Any accent below 4.5:1 (for example the default highlight yellow) is never used for text or as the sole state indicator.
+- [ ] Typography follows the active direction (default: `font-display` only for titles, greetings and large numerals; everything else `font-sans`).
 - [ ] Sentence case; no ALL-CAPS labels; copy names user actions plainly ("Add task", not "Submit").
 - [ ] Spacing follows the scale in `docs/DESIGN_GUIDELINES.md`; consistent radii per hierarchy level.
 - [ ] Icons are Heroicons at the correct size/variant for context; no emoji icons.

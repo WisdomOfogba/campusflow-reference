@@ -7,7 +7,7 @@ import type { Course, Task } from "@/types";
 import { cn } from "@/lib/utils";
 import { formatDue, formatDueLong } from "@/lib/dates";
 import { dueDate, isDone, isOverdue, PRIORITY_LABEL, subtaskProgress, TITLE_MAX } from "@/lib/tasks";
-import { addSubtask, deleteSubtask, setTaskDone, toggleSubtask } from "@/lib/task-store";
+import { addSubtask, deleteSubtask, toggleSubtask } from "@/lib/task-store";
 import { courseById } from "@/lib/courses";
 import { COURSES } from "@/lib/mock-data";
 import { announce } from "@/lib/announcer";
@@ -82,7 +82,7 @@ function TaskDetailContent({
   titleId: string;
   onClose: () => void;
 }) {
-  const { openEdit, requestDelete } = useUi();
+  const { openEdit, requestDelete, setDone } = useUi();
   const done = isDone(task);
   const overdue = isOverdue(task, now);
   const due = dueDate(task);
@@ -167,10 +167,7 @@ function TaskDetailContent({
         </button>
         <button
           type="button"
-          onClick={() => {
-            setTaskDone(task.id, !done);
-            announce(done ? "Task reopened" : "Task completed");
-          }}
+          onClick={() => setDone(task, !done)}
           className="inline-flex h-11 items-center rounded-md bg-primary px-4 font-medium text-primary-foreground hover:bg-primary-hover"
         >
           {done ? "Reopen" : "Mark complete"}

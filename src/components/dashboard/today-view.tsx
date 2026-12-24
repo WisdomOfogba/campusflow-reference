@@ -6,7 +6,7 @@ import { PlusIcon } from "@heroicons/react/20/solid";
 import type { ClassSession, Course } from "@/types";
 import { cn } from "@/lib/utils";
 import { addDays, formatLongDate, formatShortDate, formatTime, isSameDay, startOfWeek } from "@/lib/dates";
-import { groupByDay, groupTasks } from "@/lib/tasks";
+import { groupByDay, groupTasks, openCount } from "@/lib/tasks";
 import { courseById, KIND_LABEL, sessionOccurrences, upcomingSessions } from "@/lib/courses";
 import { COURSES, SESSIONS } from "@/lib/mock-data";
 import { useTaskState } from "@/hooks/use-tasks";
@@ -27,7 +27,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 /** Today dashboard: today first, then the week (DESIGN_RESEARCH §3). */
 export function TodayView() {
   const state = useTaskState();
-  const { openCreate, selectedTaskId } = useUi();
+  const { openCreate, selectedTaskId, recentlyCompletedIds } = useUi();
 
   if (state.status !== "ready") {
     return (
@@ -39,13 +39,15 @@ export function TodayView() {
   }
 
   const now = new Date(state.now);
-  const g = groupTasks(state.tasks, now);
+  // Tasks completed on this visit stay in their group (dimmed); counts use open tasks only.
+  const g = groupTasks(state.tasks, now, recentlyCompletedIds);
+  const overdueOpen = openCount(g.overdue);
   const next = upcomingSessions(SESSIONS, now, 2);
   const hasAnyTasks = state.tasks.length > 0;
 
   const status = [
-    `${plural(g.today.length, "task")} due today`,
-    g.overdue.length > 0 ? `${g.overdue.length} overdue` : null,
+    `${plural(openCount(g.today), "task")} due today`,
+    overdueOpen > 0 ? `${overdueOpen} overdue` : null,
     next[0] && isSameDay(next[0].start, now) ? `next class at ${formatTime(next[0].start)}` : null,
   ]
     .filter(Boolean)
@@ -84,12 +86,14 @@ export function TodayView() {
             tone="danger"
             icon={<ExclamationCircleIcon className="size-5" aria-hidden />}
             tasks={g.overdue}
+            count={overdueOpen}
             courses={COURSES}
             now={now}
           />
           <TaskGroup
             title="Due today"
             tasks={g.today}
+            count={openCount(g.today)}
             courses={COURSES}
             now={now}
             emptyText={
@@ -107,7 +111,7 @@ export function TodayView() {
           </div>
           <section aria-labelledby="this-week">
             <h2 id="this-week" className="mb-2 flex items-center gap-2 text-base font-semibold">
-              This week <span className="font-normal text-muted-foreground tabular-nums">{g.thisWeek.length}</span>
+              This week <span className="font-normal text-muted-foreground tabular-nums">{openCount(g.thisWeek)}</span>
             </h2>
             {g.thisWeek.length === 0 ? (
               <p className="rounded-lg border border-dashed border-border bg-surface px-4 py-5 text-sm text-muted-foreground">
@@ -116,7 +120,7 @@ export function TodayView() {
             ) : (
               <div className="flex flex-col gap-4">
                 {groupByDay(g.thisWeek).map(({ day, tasks }) => (
-                  <TaskGroup key={day.getTime()} headingLevel={3} title={formatShortDate(day)} tasks={tasks} courses={COURSES} now={now} />
+                  <TaskGroup key={day.getTime()} headingLevel={3} title={formatShortDate(day)} tasks={tasks} count={openCount(tasks)} courses={COURSES} now={now} />
                 ))}
               </div>
             )}

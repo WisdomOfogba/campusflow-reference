@@ -25,11 +25,18 @@ export function sortTasks(tasks: Task[], sort: TaskFilters["sort"]): Task[] {
   return copy.sort(byDueAsc);
 }
 
-export function filterTasks(tasks: Task[], f: TaskFilters): Task[] {
+/** Open tasks in a list (excludes completed tasks still shown in place after being checked). */
+export const openCount = (tasks: Task[]) => tasks.filter((t) => !isDone(t)).length;
+
+/**
+ * `keepOpen`: ids of tasks completed during the current page visit. They still match the
+ * "open" status, so they stay in place (dimmed) until the user leaves the page.
+ */
+export function filterTasks(tasks: Task[], f: TaskFilters, keepOpen?: ReadonlySet<string>): Task[] {
   return tasks.filter(
     (t) =>
       (f.courseId === "all" || (f.courseId === "none" ? t.courseId === null : t.courseId === f.courseId)) &&
-      (f.status === "all" || (f.status === "done" ? isDone(t) : !isDone(t))) &&
+      (f.status === "all" || (f.status === "done" ? isDone(t) : !isDone(t) || !!keepOpen?.has(t.id))) &&
       (f.priority === "all" || t.priority === f.priority),
   );
 }
@@ -47,15 +54,18 @@ export type TaskGroups = {
  * Groups for the dashboard and task list, all sorted by due date.
  * Overdue = open and past due (including earlier today). Today = open, due later today.
  * This week = open, due within the next 7 calendar days (excluding today).
+ * Tasks in `keepOpen` (completed during this page visit) appear in both their open group and
+ * the completed groups, so "Completed today" is always up to date.
  */
-export function groupTasks(tasks: Task[], now: Date): TaskGroups {
+export function groupTasks(tasks: Task[], now: Date, keepOpen?: ReadonlySet<string>): TaskGroups {
   const groups: TaskGroups = { overdue: [], today: [], thisWeek: [], later: [], completedToday: [], completed: [] };
   const weekEnd = addDays(startOfDay(now), 8);
   for (const t of [...tasks].sort(byDueAsc)) {
     if (isDone(t)) {
       groups.completed.push(t);
       if (dayDiff(new Date(t.completedAt as string), now) === 0) groups.completedToday.push(t);
-      continue;
+      // Completed during this page visit: also keep it in its original open group (shown dimmed).
+      if (!keepOpen?.has(t.id)) continue;
     }
     const due = dueDate(t);
     if (due.getTime() < now.getTime()) groups.overdue.push(t);

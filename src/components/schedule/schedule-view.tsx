@@ -28,6 +28,7 @@ const HOUR_PX = 56;
 /** Week grid at ≥ 768 px, day agenda below (DESIGN_RESEARCH §6). */
 export function ScheduleView() {
   const state = useTaskState();
+  const { recentlyCompletedIds } = useUi();
   const [weekOffset, setWeekOffset] = useState(0);
   const [showWeekend, setShowWeekend] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -46,7 +47,8 @@ export function ScheduleView() {
   const monday = addDays(startOfWeek(now), weekOffset * 7);
   const dayCount = showWeekend ? 7 : 5;
   const days = Array.from({ length: dayCount }, (_, i) => addDays(monday, i));
-  const deadlines = state.tasks.filter((t) => !isDone(t));
+  // Open deadlines, plus any completed on this visit (shown dimmed until the user leaves).
+  const deadlines = state.tasks.filter((t) => !isDone(t) || recentlyCompletedIds.has(t.id));
   // Mobile agenda: today if in view, otherwise Monday of the shown week.
   const todayIndex = days.findIndex((d) => isSameDay(d, now));
   const agendaIndex = selectedDay ?? (todayIndex >= 0 ? todayIndex : 0);
@@ -178,13 +180,18 @@ function WeekGrid({ days, now, tasks }: { days: Date[]; now: Date; tasks: Task[]
                   key={task.id}
                   type="button"
                   onClick={() => openTask(task.id)}
-                  className="absolute inset-x-1 z-10 flex -translate-y-1/2 items-center gap-1.5 rounded-sm border border-border-strong bg-surface-raised px-1.5 py-0.5 text-left text-xs font-medium shadow-raised hover:bg-surface-muted"
+                  className={cn(
+                    "absolute inset-x-1 z-10 flex -translate-y-1/2 items-center gap-1.5 rounded-sm border border-border-strong bg-surface-raised px-1.5 py-0.5 text-left text-xs font-medium shadow-raised transition-opacity delay-200 duration-500 hover:bg-surface-muted",
+                    isDone(task) && "opacity-60",
+                  )}
                   style={{ top: top(minutesSinceMidnight(new Date(task.due))) }}
                 >
                   <span className="size-2 shrink-0 rounded-full bg-highlight ring-1 ring-on-highlight/40" aria-hidden />
                   <span className="truncate">
-                    <span className="sr-only">Deadline: </span>
-                    {task.title}
+                    <span className="sr-only">{isDone(task) ? "Completed deadline: " : "Deadline: "}</span>
+                    <span className="cf-strike" data-done={isDone(task)}>
+                      {task.title}
+                    </span>
                   </span>
                 </button>
               ))}
@@ -206,12 +213,17 @@ function DeadlineChip({ task, onOpen }: { task: Task; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      className="mt-1 flex w-full items-center gap-1.5 rounded-sm border border-border-strong bg-surface-raised px-1.5 py-0.5 text-left text-xs font-medium hover:bg-surface-muted"
+      className={cn(
+        "mt-1 flex w-full items-center gap-1.5 rounded-sm border border-border-strong bg-surface-raised px-1.5 py-0.5 text-left text-xs font-medium transition-opacity delay-200 duration-500 hover:bg-surface-muted",
+        isDone(task) && "opacity-60",
+      )}
     >
       <span className="size-2 shrink-0 rounded-full bg-highlight ring-1 ring-on-highlight/40" aria-hidden />
       <span className="truncate">
-        <span className="sr-only">Deadline: </span>
-        {formatTime(new Date(task.due))} {task.title}
+        <span className="sr-only">{isDone(task) ? "Completed deadline: " : "Deadline: "}</span>
+        <span className="cf-strike" data-done={isDone(task)}>
+          {formatTime(new Date(task.due))} {task.title}
+        </span>
       </span>
     </button>
   );
@@ -298,11 +310,19 @@ function DayAgenda({
                 <button
                   type="button"
                   onClick={() => openTask(item.t.id)}
-                  className="flex w-full gap-3 rounded-md border border-border-strong bg-surface px-3 py-2.5 text-left text-sm hover:bg-surface-muted"
+                  className={cn(
+                    "flex w-full gap-3 rounded-md border border-border-strong bg-surface px-3 py-2.5 text-left text-sm transition-opacity delay-200 duration-500 hover:bg-surface-muted",
+                    isDone(item.t) && "opacity-60",
+                  )}
                 >
                   <span className="w-24 shrink-0 font-medium tabular-nums">Due {formatTime(item.at)}</span>
                   <span className="min-w-0">
-                    <span className="block font-semibold break-words">{item.t.title}</span>
+                    <span className="block font-semibold break-words">
+                      {isDone(item.t) && <span className="sr-only">Completed: </span>}
+                      <span className="cf-strike" data-done={isDone(item.t)}>
+                        {item.t.title}
+                      </span>
+                    </span>
                     <CourseLabel course={courseById(COURSES, item.t.courseId)} />
                   </span>
                 </button>

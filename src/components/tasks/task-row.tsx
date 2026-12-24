@@ -7,8 +7,6 @@ import type { Course, Task } from "@/types";
 import { cn } from "@/lib/utils";
 import { formatDue, formatDueLong } from "@/lib/dates";
 import { dueDate, isDone, isOverdue, subtaskProgress } from "@/lib/tasks";
-import { setTaskDone } from "@/lib/task-store";
-import { announce } from "@/lib/announcer";
 import { useUi } from "@/components/app-shell/ui-context";
 import { CourseLabel } from "@/components/courses/course-label";
 import { TaskCheckbox } from "@/components/tasks/task-checkbox";
@@ -25,8 +23,10 @@ export function TaskRow({
   now: Date;
   showCourse?: boolean;
 }) {
-  const { openTask, selectedTaskId } = useUi();
+  const { openTask, selectedTaskId, recentlyCompletedIds, setDone } = useUi();
   const done = isDone(task);
+  // Completed during this page visit and still shown in its open group: dim it in place.
+  const justCompleted = done && recentlyCompletedIds.has(task.id);
   const overdue = isOverdue(task, now);
   const progress = subtaskProgress(task);
   const due = dueDate(task);
@@ -37,16 +37,15 @@ export function TaskRow({
       className={cn(
         "group/row @container relative flex items-start gap-3 px-3 py-2.5 transition-colors sm:px-4",
         "hover:bg-surface-muted",
+        // The check animates first; then the row settles into a darker, completed state.
+        justCompleted && "bg-surface-muted/80 delay-200 duration-500",
         selected && "bg-surface-muted before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary",
       )}
     >
       <TaskCheckbox
         checked={done}
         label={done ? `Mark “${task.title}” as not done` : `Mark “${task.title}” as done`}
-        onChange={(checked) => {
-          setTaskDone(task.id, checked);
-          announce(checked ? "Task completed" : "Task reopened");
-        }}
+        onChange={(checked) => setDone(task, checked)}
       />
       <button
         type="button"
@@ -57,13 +56,21 @@ export function TaskRow({
         <span className="min-w-0 flex-1">
           <span
             className={cn(
-              "line-clamp-2 font-medium break-words @lg:line-clamp-1",
-              done && "text-muted-foreground line-through decoration-1",
+              "line-clamp-2 font-medium break-words transition-colors delay-150 duration-300 @lg:line-clamp-1",
+              done && "text-muted-foreground",
             )}
           >
-            {task.title}
+            {/* Strike line draws across the title when completed (cf-strike in globals.css). */}
+            <span className="cf-strike" data-done={done}>
+              {task.title}
+            </span>
           </span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
+          <span
+            className={cn(
+              "mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground transition-opacity delay-200 duration-500",
+              justCompleted && "opacity-70",
+            )}
+          >
             {showCourse && <CourseLabel course={course} />}
             {progress && <span className="tabular-nums">{progress.label} subtasks</span>}
             {task.priority === "high" && !done && (

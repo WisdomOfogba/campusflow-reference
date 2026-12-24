@@ -3,7 +3,7 @@
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { formatShortDate, formatTime, formatWeekdayShort, isSameDay } from "@/lib/dates";
 import { KIND_LABEL, upcomingSessions } from "@/lib/courses";
-import { groupTasks, isDone } from "@/lib/tasks";
+import { groupTasks, isDone, openCount } from "@/lib/tasks";
 import { COURSES, SESSIONS } from "@/lib/mock-data";
 import { useTaskState } from "@/hooks/use-tasks";
 import { useUi } from "@/components/app-shell/ui-context";
@@ -13,7 +13,7 @@ import { TaskListSkeleton } from "@/components/tasks/states";
 
 export function CoursesView() {
   const state = useTaskState();
-  const { openCreate } = useUi();
+  const { openCreate, recentlyCompletedIds } = useUi();
 
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
@@ -27,8 +27,9 @@ export function CoursesView() {
         <>
           {COURSES.map((course) => {
             const now = new Date(state.now);
-            const open = state.tasks.filter((t) => t.courseId === course.id && !isDone(t));
-            const g = groupTasks(open, now);
+            const open = state.tasks.filter((t) => t.courseId === course.id && (!isDone(t) || recentlyCompletedIds.has(t.id)));
+            const g = groupTasks(open, now, recentlyCompletedIds);
+            const shown = [...g.overdue, ...g.today, ...g.thisWeek, ...g.later];
             const next = upcomingSessions(SESSIONS.filter((s) => s.courseId === course.id), now, 1)[0];
             const weekly = SESSIONS.filter((s) => s.courseId === course.id);
             return (
@@ -67,7 +68,8 @@ export function CoursesView() {
                     headingLevel={3}
                     title="Open tasks"
                     srLabelSuffix={`for ${course.code}`}
-                    tasks={[...g.overdue, ...g.today, ...g.thisWeek, ...g.later]}
+                    tasks={shown}
+                    count={openCount(shown)}
                     courses={COURSES}
                     now={now}
                     showCourse={false}
@@ -86,11 +88,13 @@ export function CoursesView() {
 
 function NoCourseTasks() {
   const state = useTaskState();
+  const { recentlyCompletedIds } = useUi();
   if (state.status !== "ready") return null;
   const now = new Date(state.now);
-  const tasks = state.tasks.filter((t) => t.courseId === null && !isDone(t));
+  const tasks = state.tasks.filter((t) => t.courseId === null && (!isDone(t) || recentlyCompletedIds.has(t.id)));
   if (tasks.length === 0) return null;
-  const g = groupTasks(tasks, now);
-  return <TaskGroup title="Not linked to a course" tasks={[...g.overdue, ...g.today, ...g.thisWeek, ...g.later]} courses={COURSES} now={now} showCourse={false} />;
+  const g = groupTasks(tasks, now, recentlyCompletedIds);
+  const shown = [...g.overdue, ...g.today, ...g.thisWeek, ...g.later];
+  return <TaskGroup title="Not linked to a course" tasks={shown} count={openCount(shown)} courses={COURSES} now={now} showCourse={false} />;
 }
 

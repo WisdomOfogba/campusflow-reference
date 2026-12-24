@@ -217,6 +217,13 @@ Use `tabular-nums` for times, dates and counts. No all-caps labels, no letter-sp
 **Motion:**
 - 150 ms for colour and opacity; 200 ms for panel and sheet entrances (fade + 16 px slide); 180 ms for the nav pill (layout animation).
 - Easing `--ease-out-quint`.
+- **Completing a task** (row checkbox or "Mark complete" in the detail panel):
+  1. The checkbox presses and pops (360 ms) and the highlighter tick draws left to right (260 ms).
+  2. After about 200 ms the row settles into a darker, completed state (`surface-muted`), its meta fades, and a strike line draws across the title (360 ms).
+  3. The task **stays in place on that page**, so the change is visible and reversible, while the store has already saved it and listed it under "Completed today" (also when the user leaves immediately).
+  4. Group counts and the status sentence count open tasks only.
+  5. On the next visit to the page (navigation or reload), it appears only under Completed.
+  6. A polite live region says "Task completed. It’s now in Completed today."
 - No entrance animations on page load.
 - With `prefers-reduced-motion`, all motion is instant.
 

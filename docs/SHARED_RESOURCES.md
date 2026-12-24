@@ -19,7 +19,7 @@ CampusFlow uses two repositories that must never drift apart on design, skills o
 | Skills inventory | `docs/SKILLS_INVENTORY.md` |
 | Asset manifest | `docs/ASSET_MANIFEST.md` |
 | Project brief | `docs/PROJECT_BRIEF.md` |
-| Practical outline | `docs/PRACTICAL.md` |
+| Practical guide (60-minute Customisation Challenge, facilitator notes) | `docs/PRACTICAL.md` |
 | This inventory | `docs/SHARED_RESOURCES.md` |
 | Production assets | `public/assets/**` |
 | Inspiration reference list | `public/inspirations/references.md` and the `.gitkeep` placeholders (image/video files under `public/inspirations/` are local-only and git-ignored; see below) |
@@ -39,14 +39,15 @@ CampusFlow uses two repositories that must never drift apart on design, skills o
 | Resource | `campusflow-workshop` | `campusflow-reference` |
 | --- | --- | --- |
 | `README.md` | Student onboarding | Instructor and reference usage |
-| `prompts/` | **Canonical** prompt files and index | `prompts/README.md` only: a pointer to the canonical location (no copies, so they can't drift) |
+| `prompts/` | **Canonical** prompt files and index: engineering sequence `00`–`07` and the practical challenge pack `practical/P1`–`P6` | `prompts/README.md` only: a pointer to the canonical location (no copies, so they can't drift) plus the build log of the engineering sequence |
 | `package.json` `name` | `campusflow-workshop` | `campusflow-reference` |
-| `src/app/page.tsx` and feature code | Starter placeholder only. **Must not gain completed features** outside the workshop. | Starter placeholder now; the complete application is added as prompts 01–07 are run. |
-| `src/types/`, `src/styles/` READMEs | Same now | May fill with real code |
-| `docs/DESIGN_RESEARCH.md` | Created by students when they run Prompt 01 | Instructor's expected outcome of Prompt 01 |
-| `docs/DESIGN_GUIDELINES.md` | **Provisional** (Prompt 00 direction). Students finalise it in Prompt 02 | **Final** design system (Prompt 02 outcome) |
+| `src/app/page.tsx` and feature code | Starter placeholder page that points students to the challenge. **Must not gain completed features** from the reference. | The complete application (engineering sequence 01–07 executed; see `prompts/README.md`) |
+| `src/types/`, `src/styles/` | READMEs only (students add their own types in the challenge, P3) | `src/types/index.ts` with the app's types; `src/styles/` README only |
+| `docs/DESIGN_RESEARCH.md` | Absent; created only if a student runs Prompt 01 for self-study | Outcome of Prompt 01; used as a teaching example |
+| `docs/DESIGN_GUIDELINES.md` | **Provisional** default direction. In the challenge, students record their own direction in `docs/MY_DESIGN.md` instead; Prompt 02 (self-study) finalises the default | **Final** design system (Prompt 02 outcome) |
 | `src/app/globals.css`, `src/app/layout.tsx` | Provisional tokens and starter layout | Final tokens; layout wraps pages in the app shell |
-| Exercise outcomes: `docs/DEBUGGING_DEMO.md`, `docs/QUALITY_REVIEW.md`, application code in `src/app/*`, `src/components/{app-shell,tasks,schedule,courses,dashboard,settings}`, `src/components/ui/{dialog,confirm-body}.tsx`, `src/lib/{task-store,tasks,dates,courses,mock-data,navigation,announcer}.ts`, `src/hooks/{use-tasks,use-media-query}.ts`, `src/types/index.ts` | **Absent**: students create their own in Prompts 03–07 | Present: the instructor's expected outcome |
+| Exercise outcomes: `docs/DEBUGGING_DEMO.md`, `docs/QUALITY_REVIEW.md`, application code in `src/app/*`, `src/components/{app-shell,tasks,schedule,courses,dashboard,settings}`, `src/components/ui/{dialog,confirm-body}.tsx`, `src/lib/{task-store,tasks,dates,courses,mock-data,navigation,announcer}.ts`, `src/hooks/{use-tasks,use-media-query}.ts`, `src/types/index.ts` | **Absent**: students create their own work in the challenge (or in Prompts 03–07 for self-study) | Present: the instructor's expected outcome |
+| Student challenge outputs: `docs/MY_DESIGN.md`, `docs/MY_CHALLENGE.md`, student pages and components | Created by each student during the Customisation Challenge (absent in the published starter) | Absent: the reference isn't a challenge submission |
 | `scripts/verification/` | Absent | Browser verification scripts for Prompts 05–07 |
 | `docs/SLIDE_CONTENT.md` | Absent | Instructor presentation outline |
 | Private reference screenshots | None in the repository (students follow the URLs) | None in the repository: the instructor keeps private copies in `campusflow-private-references/` outside both repositories |

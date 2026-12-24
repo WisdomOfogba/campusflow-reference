@@ -203,6 +203,49 @@
   }
 }
 
+/* Task completion: checkbox press-and-pop, tick drawn left to right. */
+@keyframes cf-check-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cf-check-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Strike line that draws across a completed task title (works across wrapped lines). */
+.cf-strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 1.5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 360ms var(--ease-out-quint) 180ms;
+}
+.cf-strike[data-done="true"] {
+  background-size: 100% 1.5px;
+}
+@media (forced-colors: active) {
+  .cf-strike[data-done="true"] {
+    text-decoration: line-through;
+  }
+}
+
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);

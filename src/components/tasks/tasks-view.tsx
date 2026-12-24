@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { ExclamationCircleIcon, PlusIcon } from "@heroicons/react/20/solid";
 import type { TaskFilters } from "@/types";
-import { DEFAULT_FILTERS, filterTasks, groupTasks, PRIORITY_LABEL, sortTasks } from "@/lib/tasks";
+import { DEFAULT_FILTERS, filterTasks, groupTasks, openCount, PRIORITY_LABEL, sortTasks } from "@/lib/tasks";
 import { COURSES } from "@/lib/mock-data";
 import { useTaskState } from "@/hooks/use-tasks";
 import { useUi } from "@/components/app-shell/ui-context";
@@ -68,6 +68,7 @@ function Results({
   isDefault: boolean;
   onAdd: () => void;
 }) {
+  const { recentlyCompletedIds } = useUi();
   if (tasks.length === 0) {
     return (
       <EmptyState
@@ -83,11 +84,13 @@ function Results({
     );
   }
 
-  const filtered = filterTasks(tasks, filters);
+  // Rows shown: includes tasks completed on this visit (dimmed in place). Count: real matches.
+  const filtered = filterTasks(tasks, filters, recentlyCompletedIds);
+  const matching = filterTasks(tasks, filters).length;
   const summary = (
     <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
       <p role="status" aria-live="polite">
-        {filtered.length === 1 ? "1 task" : `${filtered.length} tasks`}
+        {matching === 1 ? "1 task" : `${matching} tasks`}
       </p>
       {!isDefault && (
         <button type="button" onClick={onClear} className="h-9 rounded-md px-2 font-medium text-foreground underline underline-offset-2 hover:bg-surface-muted">
@@ -116,14 +119,14 @@ function Results({
 
   // Due-date order reads best grouped by urgency; other sorts show one flat list.
   if (filters.sort === "due-asc") {
-    const g = groupTasks(filtered, now);
+    const g = groupTasks(filtered, now, recentlyCompletedIds);
     return (
       <>
         {summary}
-        <TaskGroup title="Overdue" tone="danger" icon={<ExclamationCircleIcon className="size-5" aria-hidden />} tasks={g.overdue} courses={COURSES} now={now} />
-        <TaskGroup title="Today" tasks={g.today} courses={COURSES} now={now} />
-        <TaskGroup title="Next 7 days" tasks={g.thisWeek} courses={COURSES} now={now} />
-        <TaskGroup title="Later" tasks={g.later} courses={COURSES} now={now} />
+        <TaskGroup title="Overdue" tone="danger" icon={<ExclamationCircleIcon className="size-5" aria-hidden />} tasks={g.overdue} count={openCount(g.overdue)} courses={COURSES} now={now} />
+        <TaskGroup title="Today" tasks={g.today} count={openCount(g.today)} courses={COURSES} now={now} />
+        <TaskGroup title="Next 7 days" tasks={g.thisWeek} count={openCount(g.thisWeek)} courses={COURSES} now={now} />
+        <TaskGroup title="Later" tasks={g.later} count={openCount(g.later)} courses={COURSES} now={now} />
         {/* key: remount when the status filter changes so defaultOpen is re-read (useState ignores later prop changes) */}
         <TaskGroup key={filters.status} title="Completed" tasks={g.completed} courses={COURSES} now={now} collapsible defaultOpen={filters.status === "done"} />
       </>

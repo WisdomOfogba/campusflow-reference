@@ -21,8 +21,11 @@ export function TaskGroup({
   showCourse = true,
   emptyText,
   srLabelSuffix,
+  count,
   children,
 }: {
+  /** Number shown next to the title; defaults to the number of rows. */
+  count?: number;
   title: string;
   /** Extra context for screen readers when several groups share a visible title. */
   srLabelSuffix?: string;
@@ -53,7 +56,7 @@ export function TaskGroup({
         {title}
         {srLabelSuffix && <span className="sr-only"> {srLabelSuffix}</span>}
       </span>
-      <span className="font-normal text-muted-foreground tabular-nums">{tasks.length}</span>
+      <span className="font-normal text-muted-foreground tabular-nums">{count ?? tasks.length}</span>
     </>
   );
 

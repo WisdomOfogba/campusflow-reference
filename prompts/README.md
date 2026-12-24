@@ -5,13 +5,12 @@ The workshop prompts are **not copied into this repository**, so the two copies 
 **Canonical location:** `campusflow-workshop/prompts/`
 https://github.com/WisdomOfogba/campusflow-workshop/tree/main/prompts
 
-To build the reference application:
+It contains two workflows:
 
-1. Open the canonical `prompts/README.md` index in `campusflow-workshop`.
-2. Run each prompt (01 → 07) in this repository, in order.
-3. After each prompt, record the commit here and compare the result with the prompt's acceptance criteria.
-
-Prompt 00 (infrastructure) has already been applied to both repositories (see `docs/SHARED_RESOURCES.md`).
+| Workflow | Files | Role | Executed here? |
+| --- | --- | --- | --- |
+| **Engineering sequence** | `00`–`07` | A worked example of structured AI-assisted engineering. Builds this reference app with the fixed "ink and highlighter" design | **Yes**: see the build log below |
+| **Practical challenge pack** | `practical/P1`–`P6` | The 60-minute student-led Customisation Challenge: own design direction, one chosen feature, review and verification | **No**: students run it in their own copy of `campusflow-workshop`. Their results aren't compared with this app |
 
 ## Reference build log
 
@@ -25,5 +24,9 @@ Prompt 00 (infrastructure) has already been applied to both repositories (see `d
 | 05 Functionality | Done | `src/lib/task-store.ts` (localStorage, validation, storage errors), form, subtasks, filters/sort, delete confirmations | 28/28 behaviour checks (`scripts/verification/behaviour.cjs`) |
 | 06 Debugging | Done (real defect) | `docs/DEBUGGING_DEMO.md`; one-line fix in `tasks-view.tsx` | Reproduction exits 0 after the fix |
 | 07 Quality review | Done | `docs/QUALITY_REVIEW.md`; 3 blocking + 5 should-fix items fixed | axe 0 violations (28 scans); keyboard 18/18; behaviour 28/28 |
+| Enhancement (2026-12-24) | Done | Task-completion interaction: animated check, completed task stays dimmed in place until the user leaves the page, "Completed today" updates immediately (`ui-context.tsx` `setDone` / `recentlyCompletedIds`, `task-checkbox.tsx`, `task-row.tsx`, `.cf-strike` in `globals.css`) | `scripts/verification/completion.cjs` 23/23; regressions: behaviour 28/28, keyboard 18/18, axe 0 serious/critical, repro-06 passes; check + build |
 
-Note: Prompts 04 and 05 were implemented in close succession. The 04 criteria were checked against the screenshots and the 05 criteria against the behaviour suite. Nothing in this table is committed yet; the owner commits after review.
+Notes:
+- Prompts 04 and 05 were implemented in close succession. The 04 criteria were checked against the screenshots and the 05 criteria against the behaviour suite.
+- All of the above was committed as `07ac14c` ("feat: build CampusFlow reference app through prompts 01-07") and pushed to `main`.
+- **Re-verified on 2026-12-18** from a clean working tree at that commit: `npm run check` pass, `npm run build` pass, behaviour 28/28, keyboard 18/18, axe 0 serious/critical across 28 scans, Prompt 06 reproduction passes.

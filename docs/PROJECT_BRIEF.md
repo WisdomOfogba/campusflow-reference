@@ -34,12 +34,19 @@ Authentication, multi-user features, a backend or database, notifications or ema
 | Repository | Role |
 | --- | --- |
 | `campusflow-workshop` | **Student starter.** Infrastructure, research, assets, skills and prompts. No application features. |
-| `campusflow-reference` | **Instructor reference.** The same infrastructure, plus the complete application built by following the same prompts. Used to check expected outcomes. |
+| `campusflow-reference` | **Instructor reference.** The same infrastructure, plus the complete application built through the engineering sequence (Prompts 01–07). A teaching example and *one* possible outcome, not a target students must match. |
 
 See `docs/SHARED_RESOURCES.md` for what is shared.
 
+## Workshop format
+
+Two hours: **60 minutes of teaching** (vibe coding, AI coding tools, prompt and context engineering, project instructions and skills, the AI-assisted workflow, reviewing generated code, debugging and AI failures, testing and verification), then a **60-minute student-led Customisation Challenge**. In the challenge, each student chooses their own visual direction, personalises a CampusFlow screen, adds one feature of their choice, and reviews, debugs and verifies it. See `docs/PRACTICAL.md`.
+
+The requirements above describe the full product, which the instructor reference implements. **In the challenge, students build a personalised slice of it**, not the whole product, and not a copy of the reference.
+
 ## Success criteria for the workshop
 
-- Students can explain why each prompt has objectives, context, constraints and acceptance criteria.
-- Students use skills (design, review, quality) rather than ad-hoc instructions.
-- The finished student app meets the requirements above and passes `npm run check`, `npm run build` and the `campusflow-ui-review` checklist.
+- Students can explain what makes a coding prompt structured: objective, context, constraints, approval gates, acceptance criteria and verification.
+- Students give the AI context through `AI_CONTEXT.md`, skills and their own `docs/MY_DESIGN.md`, rather than repeating ad-hoc instructions.
+- Each student ends with their own approved design direction, one personalised screen, one chosen feature (working or honestly reported), and a verification record (`docs/MY_CHALLENGE.md`), all within the engineering constraints.
+- Students' work passes `npm run check` and `npm run build`, and they can show the browser checks they actually performed.
