@@ -9,8 +9,8 @@ It contains two workflows:
 
 | Workflow | Files | Role | Executed here? |
 | --- | --- | --- | --- |
-| **Engineering sequence** | `00`–`07` | A worked example of structured AI-assisted engineering. Builds this reference app with the fixed "ink and highlighter" design | **Yes**: see the build log below |
-| **Practical challenge pack** | `practical/P1`–`P6` | The 60-minute student-led Customisation Challenge: own design direction, one chosen feature, review and verification | **No**: students run it in their own copy of `campusflow-workshop`. Their results aren't compared with this app |
+| **Step-by-step build prompts** | `BUILD_PROMPTS.md` | About 35 small steps students follow (and edit) to build their own CampusFlow from the starter; they recreate an app like this one | **Indirectly**: this app is what the steps aim to reproduce; students run them in their own copy of `campusflow-workshop` |
+| **Engineering sequence** | `00`–`07` | Seven long, structured prompts that built this reference app with the fixed "ink and highlighter" design (advanced self-study) | **Yes**: see the build log below |
 
 ## Reference build log
 

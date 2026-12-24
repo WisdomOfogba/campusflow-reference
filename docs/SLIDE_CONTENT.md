@@ -1,8 +1,10 @@
-# CampusFlow workshop: slide content
+# CampusFlow workshop: slide content (outline)
+
+> **Superseded for delivery by the instructor's PowerPoint deck** ("Vibe coding and prompt engineering in software development"). This outline remains as background material. The practical hour now uses the step-by-step prompts in `campusflow-workshop/prompts/BUILD_PROMPTS.md` (see `docs/PRACTICAL.md`), not the earlier challenge prompt pack. Part B below has been updated to match.
 
 **Format:** virtual class, two hours:
 - **Part A, teaching (60 min):** vibe coding · AI coding tools · prompt engineering · context engineering · project instructions and skills · AI-assisted development workflow · reviewing generated code · debugging and handling AI failures · testing and verification.
-- **Part B, student-led CampusFlow Customisation Challenge (60 min):** students inspect the starter, choose their own visual direction, personalise the interface, add one feature they choose, and review, debug and verify it (`docs/PRACTICAL.md`, `campusflow-workshop/prompts/practical/`).
+- **Part B, hands-on build (60 min):** students build their own CampusFlow from the starter pack, following and editing the step-by-step prompts (`campusflow-workshop/prompts/BUILD_PROMPTS.md`), then deploy it and submit the live link after the session (`docs/PRACTICAL.md`).
 
 **Students are not asked to reproduce this reference application.** Present it as one worked example.
 
@@ -94,14 +96,14 @@
   > **Acceptance:** an empty title is blocked with a message; data survives a reload; corrupt storage shows a notice and doesn't crash.
   > **Verify:** `npm run check && npm run build`, then the browser behaviour checks.
 - **Visual:** the weak and improved prompts side by side, colour-coded by section.
-- **Speaker notes:** Ask "What would the AI have to *guess* in the weak prompt?" Each guess is a coin-flip bug. Mention that the challenge prompts (P1–P6) are short versions of this same anatomy.
+- **Speaker notes:** Ask "What would the AI have to *guess* in the weak prompt?" Each guess is a coin-flip bug. Mention that the build prompts in `BUILD_PROMPTS.md` are small, complete examples of this same anatomy.
 
 ### Slide 7: Context engineering (4 min)
 - **Key points:** context is everything the agent should know without being told again:
   - `CLAUDE.md`, which loads `AI_CONTEXT.md` and `AGENTS.md`, every session;
   - `AI_CONTEXT.md`: purpose, users, stack, conventions, design direction, **restrictions**;
   - `docs/`: brief, guidelines, tech stack, asset manifest;
-  - in the challenge, **your** `docs/MY_DESIGN.md` becomes context too;
+  - in the build hour, **your edited prompts** carry your design choices;
   - the *right files* for the task, named in the prompt.
 - **CampusFlow example:** because `AI_CONTEXT.md` says "Heroicons only", the agent replaced Aceternity's Tabler icons instead of installing a second icon library.
 - **Visual:** a file tree with `CLAUDE.md` → `AI_CONTEXT.md` → `docs/` highlighted.
@@ -112,7 +114,7 @@
   - **Project instructions** (`CLAUDE.md`) are always loaded.
   - **Skills** (`.claude/skills/<name>/SKILL.md`) are packaged know-how that loads when relevant.
   - 14 skills (`docs/SKILLS_INVENTORY.md`): 10 vetted third-party ones (frontend design, React best practices, accessibility, systematic debugging, verification…) and 4 CampusFlow ones (design, UI review, code quality, asset research).
-  - `campusflow-design` applies *your* approved `MY_DESIGN.md` in the challenge, and the default ink-and-highlighter direction otherwise.
+  - `campusflow-design` applies *your* stated design choices, and the default ink-and-highlighter direction otherwise.
   - **Vet skills like dependencies:** read the SKILL.md and scripts, check the licence, pin the commit.
 - **Demo (1 min):** ask "Which skills apply to reviewing a page?" and show `campusflow-ui-review` being chosen.
 - **Speaker notes:** A skill is a reusable senior colleague. A malicious skill is a supply-chain risk.
@@ -135,7 +137,7 @@
   | 06 | Debugging | `DEBUGGING_DEMO.md` |
   | 07 | Quality review | `QUALITY_REVIEW.md` |
 
-  The challenge pack (P1–P6) is the same workflow compressed into one hour.
+  `BUILD_PROMPTS.md` is the same workflow broken into about 35 small steps.
 - **Visual:** a workflow loop diagram, plus the pipeline table.
 - **Speaker notes:** The workflow outlives any particular tool.
 
@@ -216,7 +218,7 @@
   keyboard.cjs   → 18/18
   axe-run.cjs    → SERIOUS+CRITICAL: 0 across 28 scans
   ```
-- **Speaker notes:** In P6, students write `docs/MY_CHALLENGE.md` and may only record checks that actually ran.
+- **Speaker notes:** In build step 5.3, students ask the AI to mark which checks it actually ran and which they must do themselves.
 
 ### Slide 15: Common mistakes (3 min)
 - **Key points:**
@@ -228,77 +230,47 @@
   | Accepting code you can't explain | Read data flow first |
   | "It compiles, ship it" | Browser + keyboard + dark mode checks |
   | New dependencies, backend or auth | State it in the constraints; check the diff |
-  | Pale text "because it looks nice" | Contrast table in `MY_DESIGN.md` |
+  | Pale text "because it looks nice" | The contrast table from build steps 2.1–2.2 |
   | Copying a reference design or the reference app | Your own direction; link references, don't embed them |
   | AI attribution in commits | Commit as yourself |
 
-### Slide 16: Challenge briefing (4 min)
+### Slide 16: Build briefing (4 min)
 - **Key points:**
-  - The starter has the stack, tokens, fonts, logo, two primitives, skills and docs, but **no app screens**. You build your own slice.
-  - **You may change:** colours, fonts (OFL, two families at most), layout, spacing, radii, components, copy, sample data, your feature.
-  - **You must keep:**
+  - You start from the starter pack: the stack, tokens, fonts, logo, skills and context, but **no app screens**.
+  - Follow `prompts/BUILD_PROMPTS.md`. Every step is a complete prompt with the reference's values written in, so **edit the values** to make it yours.
+  - **Keep:**
     - the stack;
-    - WCAG 2.2 AA (contrast, focus, keyboard, 44 px targets);
+    - WCAG 2.2 AA;
     - Heroicons only, and no shadcn;
-    - no backend or auth;
+    - no backend or login;
     - no unexplained dependencies;
     - licensed assets only;
-    - passing check and build;
-    - commits under your own name.
-  - Success is judged against **your** brief, not the reference.
-- **Visual:** the six steps with times (8 / 10 / 15 / 15 / 12 min), and the "may change / must keep" table from `prompts/practical/README.md`.
-- **Speaker notes:** Share the starter link and `docs/PRACTICAL.md`. Breakout rooms open now.
+    - passing check and build.
+  - The reference app (https://github.com/WisdomOfogba/campusflow-reference) shows one result. Yours doesn't have to match.
+  - **Assignment:** deploy your app and submit the live link at https://forms.gle/PUsriiMsXVvCKVL88.
+- **Visual:** the six stages with their prompt sections and times.
 
 ---
 
-## Part B: CampusFlow Customisation Challenge (60 min)
+## Part B: hands-on build (60 min)
 
-Keep one slide on screen per step, with a visible timer. Students work in their own copy of `campusflow-workshop`.
+| Slide | Stage | Time | Prompts file sections |
+| --- | --- | --- | --- |
+| 17 | Understand the starter | 1:00–1:05 | 1.1–1.2 |
+| 18 | Personalise the design | 1:05–1:15 | 2.1–2.5 |
+| 19 | Build the Today screen | 1:15–1:35 | 3.1–3.12 |
+| 20 | Add a feature you choose | 1:35–1:50 | 4.1–4.10 (pick one) |
+| 21 | Review, debug, verify | 1:50–2:00 | 5.1–5.3 |
+| 22 | Deploy and submit (after the session) | — | 6.1–6.2 |
 
-### Slide 17: P1, inspect the starter (8 min)
-- **Do:** run `prompts/practical/p1-inspect-project.md`. It makes no file changes.
-- **Done when:** the student can say what exists, what they'll build and which rules they can't break; `git status` is clean.
-- **Facilitator:** check that the agent didn't invent files ("open one file it mentioned").
-
-### Slide 18: P2, choose your visual direction (10 min)
-- **Do:** run `p2-design-personalisation.md` with *their* student, three feeling words and ideas.
-- **Output:** `docs/MY_DESIGN.md` with a contrast table and **their approval line**.
-- **Facilitator:**
-  - The most common issue is contrast failures; students adjust the tokens.
-  - Make sure nobody lets the AI start coding before they approve the brief.
-
-### Slide 19: P3, personalise the interface (15 min)
-- **Do:** run `p3-implement-design.md`: tokens, fonts, and one "Today" screen with their own sample tasks.
-- **Check:** 375 px, desktop, dark mode, Tab through the page; `npm run check && npm run build`.
-- **Facilitator:** watch for raw hex colours in components and `new Date()` during render (a prerender error). Call time at the **33-minute mark**: "Start your feature".
-
-### Slide 20: P4, add a feature you choose (15 min)
-- **Do:** pick a feature (complete tasks, add-task form, filter, persistence, progress summary, theme switch, focus timer, or their own idea) and run `p4-student-feature.md`. **Approve the plan first.**
-- **Done when:** it works including the named edge cases, or the student can explain exactly what's missing.
-- **Facilitator:** check `git diff package.json`. Call time at the **48-minute mark**: "Start reviewing and verifying".
-
-### Slide 21: P5 and P6, review, debug, verify (12 min)
-- **Do:**
-  - P5: self-review the diff, then fix the Blocking findings.
-  - P6: debug systematically if needed, run check and build, write `docs/MY_CHALLENGE.md`, and commit under your own name.
-- **Done when:** the claims in `MY_CHALLENGE.md` match real output; unchecked items say "not checked".
-- **Facilitator:** if time allows, invite 2–3 students to share a screenshot, their one-sentence direction and one bug they found.
-
-### Slide 22: Wrap-up (shown during the final minute)
-- **Key points:**
-  - Take-home: the engineering sequence (Prompts 01–07) for self-study.
-  - The reference repository is shared now, for comparison, not copying.
-  - Bring one bug you debugged systematically to the next session.
-- **Visual:** the workflow loop from slide 9 with every step ticked.
-
----
+Every stage slide names the file and sections only. No prompt text goes on the slides.
 
 ## Timing summary
 
 | Part | Slides | Minutes |
 | --- | --- | --- |
 | A: Teaching | 1–16 | 60 (2+2+2+4+4+5+4+4+5+3+3+5+6+4+3+4) |
-| B: Customisation Challenge | 17–21 (22 during the last minute) | 60 (8+10+15+15+12) |
+| B: Hands-on build | 17–21 (22 shown at the end) | 60 (5+10+20+15+10) |
 
 ## Materials checklist for building the slides
 
@@ -310,5 +282,5 @@ Keep one slide on screen per step, with a visible timer. Students work in their 
 6. Debugging example: slide 13 (source: `docs/DEBUGGING_DEMO.md`).
 7. Verification output: slide 14 (re-run `scripts/verification/*` for live terminal screenshots).
 8. Workflow loop and prompt pipeline: slide 9 (source: `campusflow-workshop/prompts/README.md`).
-9. Challenge rules ("may change / must keep"): slide 16 (source: `campusflow-workshop/prompts/practical/README.md`).
+9. Build rules ("may change / must keep"): slide 16 (source: `docs/PRACTICAL.md`).
 10. Design adopt/reject lists: slide 10 (source: `docs/DESIGN_RESEARCH.md` §10–11). Link to Dribbble; don't embed.

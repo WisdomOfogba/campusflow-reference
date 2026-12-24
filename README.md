@@ -35,10 +35,10 @@ Per-prompt results are in [`prompts/README.md`](prompts/README.md); known follow
 
 ## How this repository is used in the workshop
 
-The session is **60 minutes of teaching**, then a **60-minute student-led Customisation Challenge** (`docs/PRACTICAL.md`).
+The session is **60 minutes of teaching**, then **60 minutes of hands-on building** (`docs/PRACTICAL.md`).
 
-- **Teaching hour:** the reference supplies real examples: the design research (`docs/DESIGN_RESEARCH.md`), the design system (`docs/DESIGN_GUIDELINES.md`), a real debugging case (`docs/DEBUGGING_DEMO.md`), a quality review (`docs/QUALITY_REVIEW.md`) and verification output. The slide outline is [`docs/SLIDE_CONTENT.md`](docs/SLIDE_CONTENT.md).
-- **Challenge hour:** students work in their own copy of `campusflow-workshop` with the practical prompt pack (`prompts/practical/P1–P6`). They choose their own visual direction and feature. **This app is one possible outcome, not a target to reproduce.** Share it after the session for comparison and self-study.
+- **Teaching hour:** this repository supplies the real examples: the design research (`docs/DESIGN_RESEARCH.md`), the design system (`docs/DESIGN_GUIDELINES.md`), a real debugging case (`docs/DEBUGGING_DEMO.md`), a quality review (`docs/QUALITY_REVIEW.md`) and verification output.
+- **Build hour:** students fork or clone the `campusflow-workshop` starter pack and build their own app with the step-by-step prompts in [`prompts/BUILD_PROMPTS.md`](https://github.com/WisdomOfogba/campusflow-workshop/blob/main/prompts/BUILD_PROMPTS.md). **This app shows what those prompts can produce.** Students may aim for this look or their own, then deploy their app and submit the live link at https://forms.gle/PUsriiMsXVvCKVL88.
 
 ## Quick start
 
