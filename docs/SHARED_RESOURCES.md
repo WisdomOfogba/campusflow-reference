@@ -41,7 +41,7 @@ CampusFlow uses two repositories that must never drift apart on design, skills o
 | `README.md` | Student onboarding | Instructor and reference usage |
 | `prompts/` | **Canonical** prompt files and index: engineering sequence `00`–`07` and the practical challenge pack `practical/P1`–`P6` | `prompts/README.md` only: a pointer to the canonical location (no copies, so they can't drift) plus the build log of the engineering sequence |
 | `package.json` `name` | `campusflow-workshop` | `campusflow-reference` |
-| `src/app/page.tsx` and feature code | Starter placeholder page that points students to the challenge. **Must not gain completed features** from the reference. | The complete application (engineering sequence 01–07 executed; see `prompts/README.md`) |
+| `src/app/page.tsx` and feature code | Starter placeholder page (students replace it in the challenge). **Must not gain completed features** from the reference. | The complete application (engineering sequence 01–07 executed; see `prompts/README.md`) |
 | `src/types/`, `src/styles/` | READMEs only (students add their own types in the challenge, P3) | `src/types/index.ts` with the app's types; `src/styles/` README only |
 | `docs/DESIGN_RESEARCH.md` | Absent; created only if a student runs Prompt 01 for self-study | Outcome of Prompt 01; used as a teaching example |
 | `docs/DESIGN_GUIDELINES.md` | **Provisional** default direction. In the challenge, students record their own direction in `docs/MY_DESIGN.md` instead; Prompt 02 (self-study) finalises the default | **Final** design system (Prompt 02 outcome) |
